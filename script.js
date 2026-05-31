@@ -101,3 +101,30 @@ clearButton.addEventListener("click", () => {
     display.textContent = "0";
     shouldResetDisplay = false;
 });
+
+const backspaceButton = document.querySelector(".backspace");
+backspaceButton.addEventListener("click", () => {
+    if (shouldResetDisplay) return;
+    display.textContent = display.textContent.slice(0, -1);
+    if (display.textContent === "") display.textContent = "0";
+});
+
+window.addEventListener("keydown", (e) => {
+    if (e.key >= 0 && e.key <= 9 || e.key === ".") {
+        const btn = Array.from(numberButtons).find(b => b.value === e.key);
+        if (btn) btn.click();
+    }
+    if (e.key === "+" || e.key === "-" || e.key === "*" || e.key === "/") {
+        const btn = Array.from(operatorButtons).find(b => b.value === e.key);
+        if (btn) btn.click();
+    }
+    if (e.key === "Enter" || e.key === "=") {
+        equalsButton.click();
+    }
+    if (e.key === "Backspace") {
+        backspaceButton.click();
+    }
+    if (e.key === "Escape") {
+        clearButton.click();
+    }
+});
